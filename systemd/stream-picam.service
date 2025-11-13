@@ -1,0 +1,20 @@
+[Unit]
+Description=Pi Camera -> RTSP (libcamera-vid -> ffmpeg -> MediaMTX)
+After=mediamtx.service
+Requires=mediamtx.service
+
+[Service]
+Type=simple
+Environment=PI_STREAM_NAME=cam
+Environment=PI_W=1280
+Environment=PI_H=720
+Environment=PI_FPS=30
+Environment=PI_BITRATE=2000000
+Environment=PI_GOP=30
+Environment=RTSP_URL=rtsp://127.0.0.1:8554/cam
+ExecStart=/usr/local/bin/pi-start-stream
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

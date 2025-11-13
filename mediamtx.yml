@@ -1,0 +1,11 @@
+# /etc/pi-stream/mediamtx.yml
+rtspAddress: :8554
+protocols: [tcp]       # single TCP port; avoids UDP/RTP firewall issues
+readTimeout: 10s
+writeTimeout: 10s
+
+# Optional basic auth:
+# paths:
+#   cam:
+#     readUser: viewer
+#     readPass: CHANGE_ME

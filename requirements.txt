@@ -1,0 +1,9 @@
+# HTTP control API for start/stop/status of the stream
+aiohttp>=3.9.0,<4.0.0
+
+# Faster event loop on Linux (optional but nice). Ignored on non-Linux.
+uvloop>=0.19.0,<0.20.0 ; sys_platform == "linux"
+
+# --- Optional extras you can uncomment later ---
+paho-mqtt>=2.1.0        # only if you decide to control via MQTT too
+orjson>=3.10.0          # if you want faster JSON (not required)
